@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VitaTrack — Wellness Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PAGE 1: LOGIN & PASSWORD SETUP -->
+  <div id="auth-container" class="container">
+    <div class="card auth-card">
+      <h1>VitaTrack</h1>
+      <p class="subtitle">Your Daily Wellness & Routine Manager</p>
+
+      <form id="login-form">
+        <h2>Login</h2>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn primary-btn">Login</button>
+      </form>
+
+      <hr class="divider">
+
+      <form id="register-form">
+        <h2>Create Account & Set Password</h2>
+        <div class="form-group">
+          <label for="reg-name">Full Name</label>
+          <input type="text" id="reg-name" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" placeholder="Choose an email" required>
+        </div>
+        <div class="form-group">
+          <label for="reg-password">Set Password</label>
+          <input type="password" id="reg-password" placeholder="Create a secure password" required>
+        </div>
+        <button type="submit" class="btn secondary-btn">Register Account</button>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- PAGE 2: DASHBOARD -->
+  <div id="dashboard-container" class="container hidden">
+    
+    <header class="dashboard-header">
+      <div>
+        <h2>Welcome back, <span id="display-user-name">User</span>!</h2>
+        <p>Here is your daily wellness dashboard.</p>
+      </div>
+      <button id="logout-btn" class="btn danger-btn">Logout</button>
+    </header>
+
+    <div class="dashboard-grid">
+
+      <!-- 1. Exercise Feature -->
+      <section class="feature-card">
+        <h3>🏋️ Exercise Tracker</h3>
+        <form id="exercise-form">
+          <input type="text" id="exercise-name" placeholder="Workout (e.g., Bench Press)" required>
+          <input type="number" id="exercise-duration" placeholder="Duration (mins)" min="1" required>
+          <input type="number" id="exercise-weight" placeholder="Weight lifted (kg/lbs)" min="0" step="0.5">
+          <button type="submit" class="btn primary-btn">Add Workout</button>
+        </form>
+        <ul id="exercise-list" class="item-list"></ul>
+      </section>
+
+      <!-- 2. Diet Feature -->
+      <section class="feature-card">
+        <h3>🥗 Diet & Calories</h3>
+        <form id="diet-form">
+          <input type="text" id="food-item" placeholder="Food item (e.g., Oatmeal)" required>
+          <input type="number" id="food-calories" placeholder="Calories (kcal)" min="1" required>
+          <button type="submit" class="btn primary-btn">Log Meal</button>
+        </form>
+        <p class="summary-text">Total Calories: <span id="total-calories">0</span> kcal</p>
+        <ul id="diet-list" class="item-list"></ul>
+      </section>
+
+      <!-- 3. Sleep Schedule Feature -->
+      <section class="feature-card">
+        <h3>🌙 Sleep Schedule</h3>
+        <form id="sleep-form">
+          <div class="form-group">
+            <label for="bedtime">Bedtime:</label>
+            <input type="time" id="bedtime" required>
+          </div>
+          <div class="form-group">
+            <label for="wake-time">Wake-up Time:</label>
+            <input type="time" id="wake-time" required>
+          </div>
+          <button type="submit" class="btn primary-btn">Save Sleep Schedule</button>
+        </form>
+        <p class="summary-text" id="sleep-summary">No schedule set yet.</p>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ==================== PROGRESSIVE OVERLOAD DIALOGUE MODAL ==================== -->
+  <div id="overload-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📈 Progressive Overload</h3>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+      
+      <p class="modal-subtitle">Level up your <strong id="overload-exercise-title">Workout</strong>!</p>
+      
+      <div class="previous-stats-box">
+        <p><strong>Previous Record:</strong></p>
+        <p id="previous-stats-text">Duration: 30 mins | Weight: 50 kg/lbs</p>
+      </div>
+
+      <form id="overload-form">
+        <input type="hidden" id="overload-exercise-id">
+        
+        <div class="form-group">
+          <label for="new-weight">New Target Weight (kg/lbs) <span class="badge">+2.5 suggested</span></label>
+          <input type="number" id="new-weight" step="0.5" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label for="new-duration">New Duration (mins)</label>
+          <input type="number" id="new-duration" min="1" required>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-overload-btn" class="btn cancel-btn">Cancel</button>
+          <button type="submit" class="btn secondary-btn">Save New PR 🚀</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
